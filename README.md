@@ -59,12 +59,10 @@ django1/
 - Search functionality.
 - Admin dashboard improvements.
 
-<<<<<<< HEAD
-=======
 ## Screenshots
 
 ### Homepage
-![Homepage](screenshots/homepage.png)
+![Homepage](screenshots/home-page.png)
 
 ### Idea Details
 ![Idea Details](screenshots/idea-detail.png)
@@ -74,7 +72,6 @@ django1/
 
 ### Admin
 ![Admin](screenshots/admin.png)
->>>>>>> 9b034a1 (Add project screenshots to README)
 
 ## Author
 
