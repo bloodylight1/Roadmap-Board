@@ -59,9 +59,25 @@ django1/
 - Search functionality.
 - Admin dashboard improvements.
 
+<<<<<<< HEAD
 ##Screenshots
 
 ![Roadmap Board Homepage](screenshots/homepage.png)
+=======
+## Screenshots
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Idea Details
+![Idea Details](screenshots/idea-detail.png)
+
+### Add New Idea
+![Add Idea](screenshots/add-idea.png)
+
+### Admin
+![Admin](screenshots/admin.png)
+>>>>>>> 9b034a1 (Add project screenshots to README)
 
 ## Author
 
