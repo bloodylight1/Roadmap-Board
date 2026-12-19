@@ -59,6 +59,10 @@ django1/
 - Search functionality.
 - Admin dashboard improvements.
 
+##Screenshots
+
+![Roadmap Board Homepage](screenshots/homepage.png)
+
 ## Author
 
 **Bloody Light**
