@@ -1,0 +1,31 @@
+from django.contrib import messages 
+from django.shortcuts import get_object_or_404, redirect,  render
+from .forms import IdeaForm
+from .models import Idea
+
+def idea_list(request):
+    ideas = Idea.objects.all()
+    status = request.GET.get('status')
+    if status:
+        ideas = ideas.filter(status=status)
+    return render(request, "ideas/index.html", {"ideas": ideas})
+
+def idea_detail(request, pk):
+    idea = get_object_or_404(Idea, pk=pk)
+    current = Idea.Status.values.index(idea.status)
+    steps = [
+        {"label": label, "reached": index <= current, "current": index == current}
+        for index, label in enumerate(Idea.Status.labels )
+    ]
+    return render(request, "ideas/detail.html", {"idea": idea , "steps": steps})
+
+def idea_create(request):
+    if request.method == "POST":
+        form = IdeaForm(request.POST)
+        if form.is_valid():
+            idea = form.save()
+            messages.success(request, "Your idea has been submitted successfully!")
+            return redirect("idea_detail", pk=idea.pk)
+    else:
+        form = IdeaForm()
+    return render(request, "ideas/new.html", {"form": form})

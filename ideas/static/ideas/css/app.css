@@ -1,0 +1,971 @@
+/*
+  Roadmap Board — Emerald theme
+  Clean, single-source stylesheet.
+
+  Roadmap Board: kit stylesheet.
+
+  Contents
+    1. Tokens (colors, type, motion), with the dark palette
+    2. Base
+    3. Layout
+    4. Header and navigation
+    5. Buttons and filter chips
+    6. Idea list, vote button, status badge
+    7. Forms and cards
+    8. Idea detail
+    9. Flash messages
+   10. Small screens and reduced motion
+*/
+
+/* 1. Theme tokens */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --hover: #edf6ef;
+  --ink: #14251b;
+  --ink-2: #4b6253;
+  --ink-3: #718779;
+  --line: #dce9df;
+  --line-strong: #bfd4c4;
+
+  --accent: #16834a;
+  --accent-hover: #10663a;
+  --accent-soft: #e1f3e8;
+  --accent-ink: #11683b;
+  --on-accent: #ffffff;
+  --danger: #c0392b;
+
+  --status-open-bg: #edf1ee;
+  --status-open-ink: #46564b;
+  --status-planned-bg: #e2f0e7;
+  --status-planned-ink: #17643b;
+  --status-in_progress-bg: #fff0d8;
+  --status-in_progress-ink: #87520a;
+  --status-done-bg: #d6f1df;
+  --status-done-ink: #0d6537;
+
+  --font-body: Inter, "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", Inter, "Hind Siliguri", sans-serif;
+
+  --radius: 12px;
+  --radius-lg: 18px;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --quick: 0.18s;
+}
+
+/* Optional dark palette */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #ffffff;
+    --surface: #13231a;
+    --hover: #1a3022;
+    --ink: #e8f4eb;
+    --ink-2: #b2c9b9;
+    --ink-3: #88a291;
+    --line: #294333;
+    --line-strong: #3b5b46;
+
+    --accent: #4ade80;
+    --accent-hover: #6ee79a;
+    --accent-soft: #183b27;
+    --accent-ink: #8ce8aa;
+    --on-accent: #092012;
+    --danger: #ff8b80;
+
+    --status-open-bg: #24332a;
+    --status-open-ink: #c5d5ca;
+    --status-planned-bg: #183b27;
+    --status-planned-ink: #8ce8aa;
+    --status-in_progress-bg: #3c2d17;
+    --status-in_progress-ink: #f4ca83;
+    --status-done-bg: #17432b;
+    --status-done-ink: #9ae9b4;
+  }
+}
+
+/* 2. Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #ffffff;
+  color: var(--ink);
+  font: 15px/1.5 var(--font-body);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* 3. Main layout and typography */
+.rb-main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 52px 24px 64px;
+}
+
+.rb-main--narrow {
+  max-width: 700px;
+}
+
+.rb-h1,
+.rb-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.rb-h1 {
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  line-height: 1.12;
+}
+
+.rb-h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.rb-lead {
+  max-width: 52ch;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+
+.rb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.rb-back:hover {
+  color: var(--accent-ink);
+}
+
+/* 4. Header and navigation */
+.rb-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 24px rgba(25, 55, 35, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.rb-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1000px;
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.rb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.rb-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #16834a, #34b56b);
+  color: #ffffff;
+}
+
+.rb-brand-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.rb-brand-by {
+  color: var(--ink-3);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.rb-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rb-link {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--quick), color var(--quick);
+}
+
+.rb-link:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.rb-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 5. Buttons and filters */
+.rb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background-color var(--quick),
+    border-color var(--quick),
+    color var(--quick),
+    transform var(--quick) var(--ease-out);
+}
+
+.rb-btn:hover {
+  background: var(--hover);
+}
+
+.rb-btn:active {
+  transform: scale(0.97);
+}
+
+.rb-btn--lg {
+  min-height: 48px;
+  padding-right: 20px;
+  padding-left: 20px;
+}
+
+.rb-btn--block {
+  width: 100%;
+}
+
+.rb-btn--primary {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, #16834a, #27a961);
+  color: var(--on-accent);
+  
+}
+
+.rb-btn--primary:hover {
+  border-color: var(--accent-hover);
+  background: linear-gradient(135deg, #16834a, #16834a);
+  transform: translateY(-1px);
+}
+
+.rb-btn.is-voted {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  cursor: default;
+}
+
+.rb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 32px 0 18px;
+}
+
+.rb-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color var(--quick),
+    border-color var(--quick),
+    color var(--quick),
+    transform var(--quick) var(--ease-out);
+}
+
+.rb-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.rb-chip:active {
+  transform: scale(0.97);
+}
+
+.rb-chip.is-active {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, #16834a, #27a961);
+  color: #fff;
+  
+}
+
+/* 6. Idea list, voting and status */
+.rb-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  
+}
+
+.rb-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 100px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--quick);
+}
+
+.rb-row:last-child {
+  border-bottom: 0;
+}
+
+.rb-row:hover {
+  background: var(--hover);
+}
+
+.rb-row.is-flashing {
+  animation: rb-flash 0.7s ease-out;
+}
+
+.rb-row-title {
+  position: relative;
+  color: var(--ink);
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  transition: color var(--quick);
+}
+
+.rb-row-title::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+
+.rb-row:hover .rb-row-title {
+  color: var(--accent-ink);
+}
+
+.rb-row-desc {
+  overflow: hidden;
+  margin-top: 5px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rb-meta {
+  margin-top: 9px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.rb-empty {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.rb-vote-form {
+  position: relative;
+  z-index: 1;
+}
+
+.rb-vote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 60px;
+  height: 64px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--bg);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background-color var(--quick),
+    border-color var(--quick),
+    color var(--quick),
+    transform var(--quick) var(--ease-out);
+}
+
+.rb-vote svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rb-vote:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  transform: translateY(-2px);
+}
+
+.rb-vote:active {
+  transform: scale(0.94);
+}
+
+.rb-vote.is-voted {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  cursor: default;
+}
+
+.rb-count,
+.rb-bignum {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.rb-count {
+  font-size: 17px;
+}
+
+.rb-count.is-bumping,
+.rb-bignum.is-bumping {
+  animation: rb-bump 0.17s var(--ease-out);
+}
+
+.rb-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.rb-status::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.rb-status--open {
+  background: var(--status-open-bg);
+  color: var(--status-open-ink);
+}
+
+.rb-status--planned {
+  background: var(--status-planned-bg);
+  color: var(--status-planned-ink);
+}
+
+.rb-status--in_progress {
+  background: var(--status-in_progress-bg);
+  color: var(--status-in_progress-ink);
+}
+
+.rb-status--done {
+  background: var(--status-done-bg);
+  color: var(--status-done-ink);
+}
+
+/* 7. Forms and cards */
+.rb-card,
+.rb-votebox {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 14px 38px rgba(25, 55, 35, 0.06);
+}
+
+.rb-card {
+  padding: 34px;
+}
+
+.rb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rb-auth {
+  display: flex;
+  justify-content: center;
+  padding: 56px 16px;
+}
+
+.rb-auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.rb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rb-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rb-label {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rb-input {
+  width: 100%;
+  min-height: 48px;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color var(--quick), box-shadow var(--quick);
+}
+
+.rb-input:hover {
+  border-color: var(--ink-3);
+}
+
+.rb-input::placeholder {
+  color: var(--ink-3);
+  opacity: 0.8;
+}
+
+.rb-input:focus {
+  border-color: var(--accent);
+  outline: none;
+  
+}
+
+textarea.rb-input {
+  min-height: 150px;
+  height: auto;
+  padding: 13px 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.rb-input.has-error {
+  border-color: var(--danger);
+}
+
+.rb-hint {
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rb-hint.is-over,
+.rb-error {
+  color: var(--danger);
+}
+
+.rb-error {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.rb-form-foot {
+  color: var(--ink-2);
+  font-size: 14px;
+  text-align: center;
+}
+
+.rb-text-link {
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.rb-text-link:hover {
+  text-decoration: underline;
+}
+
+.rb-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rb-rule {
+  position: relative;
+  padding-left: 24px;
+  color: var(--ink-3);
+  font-size: 13px;
+  transition: color var(--quick);
+}
+
+.rb-rule::before {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  content: "";
+  transition: background-color var(--quick), border-color var(--quick);
+}
+
+.rb-rule.is-met {
+  color: var(--ink-2);
+}
+
+.rb-rule.is-met::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.rb-rule.is-met::after {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 4px;
+  height: 7px;
+  border: solid var(--on-accent);
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+/* 8. Idea detail and progress */
+.rb-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.rb-detail-main {
+  flex: 999 1 460px;
+  min-width: 0;
+}
+
+.rb-detail-side {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.rb-prose {
+  max-width: 60ch;
+  margin-top: 16px;
+  color: var(--ink-2);
+  font-size: 1.04rem;
+  line-height: 1.85;
+}
+
+.rb-votebox {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+}
+
+.rb-bignum {
+  font-size: 3.25rem;
+  letter-spacing: -0.055em;
+}
+
+.rb-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 38px;
+}
+
+.rb-step::before {
+  display: block;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--line-strong);
+  content: "";
+}
+
+.rb-step.is-reached::before {
+  background: linear-gradient(90deg, var(--accent), #70d99a);
+}
+
+.rb-step-label {
+  display: block;
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.rb-step.is-current .rb-step-label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 9. Flash messages */
+.rb-flash {
+  width: calc(100% - 48px);
+  max-width: 952px;
+  margin: 20px auto 0;
+  padding: 14px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 13px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 14px;
+  
+}
+
+.rb-flash--error {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+  color: var(--danger);
+}
+
+/* 10. States, motion and responsive layout */
+button:disabled,
+.rb-btn:disabled,
+.rb-vote:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+}
+
+@keyframes rb-bump {
+  from {
+    opacity: 0.3;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rb-flash {
+  from {
+    background-color: var(--accent-soft);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@media (max-width: 640px) {
+  .rb-header-inner {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .rb-brand-by,
+  .rb-nav .rb-link {
+    display: none;
+  }
+
+  .rb-header .rb-btn {
+    min-height: 44px;
+  }
+
+  .rb-main {
+    padding: 34px 16px 48px;
+  }
+
+  .rb-h1 {
+    font-size: 28px;
+  }
+
+  .rb-chip {
+    min-height: 44px;
+  }
+
+  .rb-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding: 17px 14px;
+  }
+
+  .rb-row .rb-status {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .rb-row-desc {
+    font-size: 0.86rem;
+    white-space: normal;
+  }
+
+  .rb-row-title {
+    font-size: 0.98rem;
+  }
+
+  .rb-card {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .rb-vote {
+    width: 52px;
+    height: 58px;
+  }
+
+  .rb-detail {
+    gap: 20px;
+  }
+
+  .rb-votebox {
+    padding: 20px;
+  }
+
+  .rb-steps {
+    gap: 5px;
+  }
+
+  .rb-step-label {
+    overflow-wrap: anywhere;
+    font-size: 0.68rem;
+  }
+
+  .rb-flash {
+    width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 380px) {
+  .rb-brand-name {
+    font-size: 15px;
+  }
+
+  .rb-header-inner {
+    gap: 8px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .rb-header .rb-btn {
+    padding-right: 11px;
+    padding-left: 11px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
