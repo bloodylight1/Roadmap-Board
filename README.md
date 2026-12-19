@@ -60,9 +60,6 @@ django1/
 - Admin dashboard improvements.
 
 <<<<<<< HEAD
-##Screenshots
-
-![Roadmap Board Homepage](screenshots/homepage.png)
 =======
 ## Screenshots
 
