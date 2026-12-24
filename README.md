@@ -75,7 +75,7 @@ django1/
 
 ## Author
 
-**GitHub:** [Bloody Light](https://github.com/bloodylight1)
+Bloody Light
 
 ## License
 
