@@ -75,7 +75,7 @@ django1/
 
 ## Author
 
-Bloody Light
+@bloodylight1
 
 ## License
 
