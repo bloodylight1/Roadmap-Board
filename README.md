@@ -61,7 +61,7 @@ django1/
 
 ## Screenshots
 
-### Homepage
+### Home page
 ![Homepage](screenshots/home-page.png)
 
 ### Idea Details
@@ -70,7 +70,7 @@ django1/
 ### Add New Idea
 ![Add Idea](screenshots/add-idea.png)
 
-### Admin
+### Admin Panel
 ![Admin](screenshots/admin.png)
 
 ## Author
